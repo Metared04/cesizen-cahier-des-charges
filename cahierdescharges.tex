@@ -1,0 +1,267 @@
+\documentclass[12pt,a4paper]{article}
+
+% ----------------------------------------------------------------------------
+% --- ENCODAGE ET LANGUE
+% ----------------------------------------------------------------------------
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{hyperref}
+\usepackage{charter}
+
+% ----------------------------------------------------------------------------
+% --- MISE EN PAGE GENERALE
+% ----------------------------------------------------------------------------
+
+\usepackage[a4paper,left=2cm,right=2cm,top=3.5cm,bottom=2cm, headheight=2cm,headsep=0.5cm]{geometry}
+
+\usepackage{xcolor}
+
+\usepackage{array}
+
+\usepackage{microtype}
+
+\usepackage{pdfpages}
+
+\definecolor{couleurAccent}{RGB}{0,70,120}
+
+\definecolor{sectionColor}{RGB}{0,70,120}
+\definecolor{subsectionColor}{RGB}{0,70,120}
+\definecolor{subsubsectionColor}{RGB}{0,70,120}
+\definecolor{azureWhite}{HTML}{F0FFFF}
+
+% -- Les couleurs principales de CESIZen
+
+\definecolor{cesiZenBleu}{RGB}{0, 113, 181}
+\definecolor{cesiZenRouge}{RGB}{184, 32, 37}
+\definecolor{cesiZenGris}{RGB}{98, 103, 113}
+
+% ----------------------------------------------------------------------------
+% --- IMAGES, FIGURES ET TABLEAUX
+% ----------------------------------------------------------------------------
+
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{tabularx}
+\captionsetup{font=small,labelfont=bf,labelsep=colon}
+
+% ----------------------------------------------------------------------------
+% --- TITRES DE PARTIES / CHAPITRES
+% ----------------------------------------------------------------------------
+
+\usepackage{titlesec}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{cesiZenBleu}}{\thesection/}{0.3em}{}
+  
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{subsectionColor}}{\thesubsection/}{0.3em}{}
+ 
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{subsubsectionColor}}{\thesubsubsection/}{0.3em}{}
+
+% ----------------------------------------------------------------------------
+% --- EN-TETE / PIED DE PAGE PERSONNALISE
+% ----------------------------------------------------------------------------
+
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+% TETE DE PAGE - CONTENU
+
+% \fancyhead[L]{\includegraphics[height=1.5cm]{\logoISIITECH}}
+% \fancyhead[C]{\titreSoutenance}
+% \fancyhead[R]{\includegraphics[height=1.5cm]{\logoCESI}}
+
+% PIED DE PAGE - CONTENU
+
+% \fancyfoot[L]{\small\nomEtudiantPiedDePage}
+\fancyfoot[R]{\small Page \thepage}
+
+% \renewcommand{\headrulewidth}{0.4pt}
+% \renewcommand{\footrulewidth}{0.4pt}
+
+% \AtBeginDocument{
+  % \renewcommand{\headrule}{\color{bleuIndigo}\hrule width\headwidth height\headrulewidth}
+  % \renewcommand{\footrule}{\color{grisArdoise}\hrule width\headwidth height\footrulewidth}
+% }
+
+% ----------------------------------------------------------------------------
+% --- LIENS CLIQUABLES (sommaire, references, citations)
+% ----------------------------------------------------------------------------
+
+
+% ----------------------------------------------------------------------------
+% --- PROFONDEUR DE NUMEROTATION ET DU SOMMAIRE
+% ----------------------------------------------------------------------------
+
+
+
+% ============================================================================
+% --- ZONE DE PERSONNALISATION RAPIDE
+% ============================================================================
+
+\newcommand{\logoCESIZen}{images/cesizenlogo.png}
+\newcommand{\logoMinistere}{images/ministerelogo.png}
+\newcommand{\logoCESI}{images/cesilogo.png}
+
+\newcommand{\titreCahierDesCharges}{Cahier des charges - CESIZen} 
+\newcommand{\promo}{CDA 24}
+
+\newcommand{\EVE}{M. E}
+
+\hypersetup{
+    pdftitle  = {\titreCahierDesCharges},
+    pdfauthor = {\EVE},
+    pdfsubject= {Cahier des charges - CESIZen}
+}
+
+\begin{document}
+	\begin{titlepage}
+		\centering
+		\vspace*{\fill}
+
+		%{\normalsize \formationSuivie \par \normalsize \anneeScolaire}
+
+		{\color{cesiZenBleu}\rule{0.55\linewidth}{1.5pt}}\\[0.7cm]
+		
+		{\Large\bfseries \titreCahierDesCharges}\\[0.7cm]
+
+		{\color{cesiZenBleu}\rule{0.55\linewidth}{1.5pt}}
+
+		{\Large\bfseries \EVE{} - \promo \par}
+		\vspace{0.2cm}
+		\vspace{7cm}
+
+
+		\includegraphics[width=4cm]{\logoMinistere}\\[1.5cm]
+
+	\end{titlepage}
+
+	\tableofcontents
+	
+	\newpage
+
+	\section{Reformulation du besoin}
+
+	Depuis quelques années, la santé mentale occupe une place centrale dans la vie des Français, au point d'être désignée Grande cause nationale en 2025, puis de nouveau en 2026. Conscient de cet enjeu de santé publique, le ministère de la Santé et de la Prévention souhaite proposer une application simple et accessible, consacrée à la santé mentale et à la gestion du stress : CESIZen.
+	\newline
+
+	Il est naturel de ressentir des émotions intenses, positives ou non. Cependant, quand on peine à les identifier, il est d'autant plus difficile de les gérer, ce qui peut générer du stress. Lorsqu'il se répète et s'installe dans la durée, ce stress peut favoriser l'anxiété, voire des troubles physiques, qui l'entretiennent à leur tour engendrant un cercle vicieux.
+	\newline
+
+	CESIZen a pour vocation d'aider à briser ce cercle vicieux. L'application s'adresse à tous les publics, et en priorité aux personnes qui rencontrent ces difficultés. Grâce à un tracker d'émotions, elle les aide à nommer et à suivre ce qu'elles ressentent à un instant donné, afin de comprendre ce qui déclenche leur stress et d'apaiser les émotions perçues comme extrêmes. Enfin, elle met à leur disposition des informations fiables sur la santé mentale et sa prévention.
+	\newline
+
+	[Schema bete a corne]
+
+	[Schema visuel original]
+
+	\newpage
+
+	\section{Parties prenantes et communication}
+
+	\subsection{Parties prenantes}
+
+	Voici une listes des parties prenantes :
+	\newline
+
+	\begin{table}[h]
+		\centering
+	    	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+	    		\hline
+		        	\textbf{Partie prenante} & \textbf{Rôle dans le projet} & \textbf{Interactions} \\
+		        	\hline
+		        	Ministère de la Santé et de la Prévention & Commanditaire : finance le projet, valide les étapes et prononce la recette & Prestataire, experts, DPO \\
+		        	\hline
+			Prestataire & Conçoit, développe, déploie et maintient l'application & Ministère, hébergeur \\
+		        	\hline
+			Administrateurs & Gèrent les comptes, les contenus et la liste des émotions & Prestataire, experts, utilisateurs \\
+		        	\hline
+	    	\end{tabularx}
+		\caption{Parties prenantes du projet d'application CESIZen}
+		\label{tab:partiesprenantes}
+	\end{table}
+
+	\subsection{Communication avec le ministère}
+
+
+	\newpage
+
+	\section{Contraintes et ressources}
+
+	\subsection{Contraintes}
+
+	\subsection{Ressources}
+
+	\subsection{Répartition prévisionnelle du budget}
+
+	\subsection{Analyse des contraintes majeures}
+
+	\newpage
+
+	\section{Analyse SWOT}
+
+	[Schema SWOT]
+
+	\newpage
+
+	\section{Priorisation des besoins}
+
+	\subsection{Critères et pondération}
+
+	\subsection{Classement de fonctionnalités}
+
+	\subsection{Fonctionnalités hors périmètre}
+
+	\subsection{Ce que nous retenons}
+
+	\newpage
+
+	\section{Veille technologique}
+
+	\subsection{Applications existantes}
+
+	\subsection{Technologies}
+
+	\subsection{Sécurité et données de santé}
+
+	\newpage
+
+	\section{Analyse fonctionnelle}
+
+	\subsection{Cas d'utilisation}
+
+	[Schema diagramme de cas d'utilisation representatif d'une utilisation globale de l'application]
+
+	\subsection{Règles de gestion}
+
+	\subsection{Déroulement des actions principales}
+
+	[Schema diagramme d'activité representatif d'un ajout d'une entrée du tracker]
+
+	[Schema diagramme d'activité representatif d'une inscription sur l'application CESIZen]
+
+	\subsection{Maquettes des écrans clés}
+
+	[Schema Maquettes]
+
+	\newpage
+
+	\section{Analyse technique}
+
+	\subsection{Modèle conceptuel  de données (MCD)}
+
+	[Schema MCD]
+
+	\subsection{Architecture de l'application}
+
+	[Schema Diagramme de classes]
+
+	[Schema architecture MVC]
+
+	\newpage
+\end{document}

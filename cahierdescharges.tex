@@ -157,7 +157,16 @@
 	CESIZen a pour vocation d'aider à briser ce cercle vicieux. L'application s'adresse à tous les publics, et en priorité aux personnes qui rencontrent ces difficultés. Grâce à un tracker d'émotions, elle les aide à nommer et à suivre ce qu'elles ressentent à un instant donné, afin de comprendre ce qui déclenche leur stress et d'apaiser les émotions perçues comme extrêmes. Enfin, elle met à leur disposition des informations fiables sur la santé mentale et sa prévention.
 	\newline
 
-	[Schema bete a corne]
+	\begin{figure}[h]
+	    	\centering
+	    	\includegraphics[height=8cm]{images/CESIZenBeteACorne.png}
+	    	\caption{Schéma représentatif de la lecture du besoin sous forme de bête à cornes}
+	    	\label{fig:beteacorne}
+	\end{figure}
+
+	La bête à cornes ci-dessus résume à qui CESIZen rend service, sur quoi l'application agit et dans quel but.
+
+	Afin de completer la relecture du besoin, se trouve ci-dessous un schéma. Celui-ci décrit dans un premier temps un moment vécu intensément, heureux ou non, sur lequel il est difficile de mettre des émotions précises. Il montre comment cette difficulté peut générer un stress qui s'entretient de lui-même, puis à quels moments CESIZen intervient : le tracker aide à nommer l'émotion et à repérer ce qui la déclenche, tandis que les pages d'information aident à comprendre le stress et à le prévenir. Il permet ainsi de voir d'un coup d'œil le problème à résoudre et la réponse apportée par CESIZen.
 
 	[Schema visuel original]
 
@@ -167,7 +176,7 @@
 
 	\subsection{Parties prenantes}
 
-	Voici la liste des parties prenantes :
+	Voici la liste des parties prenantes identifiés dans ce projet :
 	\newline
 
 	\begin{table}[h]
@@ -182,6 +191,24 @@
 		        	\hline
 			Administrateurs & Gèrent les comptes, les contenus et la liste des émotions & Prestataire, experts, utilisateurs \\
 		        	\hline
+			Visiteurs anonymes et utilisateurs connectés & Utilisent l'application & Administrateurs \\
+		        	\hline
+			Experts en santé mentale & Rédigent et valident les pages d'information & Ministère, administrateurs \\
+		        	\hline
+			Médecins, psychologues et psychiatres & Peuvent recommander l'application en complément d'un suivi, sans y avoir de rôle & Utilisateurs \\
+		        	\hline
+			Graphiste & Conçoit la charte graphique et les écrans principaux & Prestataire \\
+		        	\hline
+			Entreprise d'audit & Vérifie la sécurité de l'application avant sa mise en production & Prestataire, ministère \\
+		        	\hline
+			Service d'envoi d'e-mails & Envoie les liens de confirmation, de réinitialisation et les avertissements & Prestataire \\
+		        	\hline
+			Hébergeur & Héberge l'application et ses données dans l'Union européenne ; certifié HDS (hébergeur de données de santé) & Prestataire \\
+		        	\hline
+			DPO du ministère (délégué à la protection des données) & Veille au respect du RGPD & Ministère, prestataire, CNIL \\
+		        	\hline
+			CNIL & Autorité de contrôle, notifiée en cas de violation de données personnelles présentant un risque & DPO \\
+		        	\hline
 	    	\end{tabularx}
 		\caption{Parties prenantes du projet d'application CESIZen}
 		\label{tab:partiesprenantes}
@@ -189,6 +216,35 @@
 
 	\subsection{Communication avec le ministère}
 
+	Les échanges avec le ministère se décomposeront en 3 étapes :
+
+	\begin{itemize}
+		\item Cadrage du projet : le prestataire rédige le cahier des charges, puis le soumet à la validation du ministère avant tout développement. \newline
+
+		\item Réalisation du projet : le développement suit une méthode agile. Une démonstration a lieu toutes les deux semaines, afin de recueillir les retours du ministère et d'ajuster les priorités. \newline
+
+		\item Vérification et acceptation par le client : Avant la mise en production, le ministère rejoue les tests fonctionnels et vérifie que l'application est conforme au cahier des charges. Un procès-verbal de recette formalise sa décision.
+
+	\end{itemize}
+
+	Lorsque cela n'est pas possible de faire les réunions sur place, les réunions se tiennent sur Microsoft Teams. Aucune donnée d'utilisateur ni donnée sensible n'est échangée par ce canal.
+
+	\subsection{Type de prestation et livrables}
+
+	La prestation est un développement sur mesure : le prestataire conçoit, développe et déploie CESIZen, puis en assure la maintenance. Le ministère reçoit : \newline
+
+	\begin{itemize}
+		\item le cahier des charges et les spécifications fonctionnelles et techniques, objet du présent document ; \newline
+
+		\item le site web, comprenant l'espace public et le back-office ; \newline
+
+		\item l'application mobile, pour Android et Apple ; \newline
+
+		\item le cahier de tests et le procès-verbal de recette ; \newline
+
+		\item la documentation technique et le code source.
+
+	\end{itemize}
 
 	\newpage
 
@@ -196,9 +252,63 @@
 
 	\subsection{Contraintes}
 
+	Voici la liste des contraintes identifiés dans ce projet :
+
+	\begin{table}[h]
+		\centering
+	    	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}X|}
+	    		\hline
+		        	\textbf{Catégorie} & \textbf{Contraintes} \\
+		        	\hline
+		        	Budget et délai & 75 000 € maximum ; site web et application mobile disponible pour les tests du ministère au bout de 12 mois \\
+		        	\hline
+			Fonctionnelles & Modules Compte utilisateur, Informations et Tracker d'émotions ; trois types d'utilisateurs ; interface en français uniquement \\
+		        	\hline
+			Techniques & Architecture MVC reposant sur le framework Express; site web responsive et application mobile (Android et Apple) ; compatibilité avec Chrome, Firefox, Edge et Safari; respect des standards HTML5 et CSS \\
+		        	\hline
+			Juridiques et sécurité & Respect du RGPD ; HTTPS sur toutes les pages et requêtes ; chiffrement des données sensibles ; aucun transfert de données hors de l'Union européenne \\
+		        	\hline
+			Ergonomiques & Public de tous âges ; navigation simple, en peu de clics ; lisibilité sur mobile \\
+		        	\hline
+			Organisationnelles & Un seul développeur ; validation des étapes par le ministère \\
+		        	\hline
+	    	\end{tabularx}
+		\caption{Contraintes identifiés par le prestataire du projet d'application CESIZen}
+		\label{tab:contraintes}
+	\end{table}
+
+	CESIZen étant commandée par un service public, l'application doit aussi être utilisable par les personnes en situation de handicap : elle respectera le référentiel général d'amélioration de l'accessibilité (RGAA), notamment par des contrastes suffisants, une taille de texte réglable et la compatibilité avec les lecteurs d'écran.
+
 	\subsection{Ressources}
 
+
+
 	\subsection{Répartition prévisionnelle du budget}
+
+	Voici la répartition prévisionnelle du bugdet dans ce projet :
+
+	\begin{table}[h]
+		\centering
+	    	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}X|}
+	    		\hline
+		        	\textbf{Poste} & \textbf{Montant estimé} \\
+		        	\hline
+		        	Développement & 760 000 € (150 jours × 400 €) \\
+		        	\hline
+			Graphiste & 1 750 € (5 jours × 350 €) \\
+		        	\hline
+			Audit de sécurité par une entreprise externe & 4 000 € \\
+		        	\hline
+			Hébergement et outils & 1 750 €, Hébergement certifié HDS \\
+		        	\hline
+			Réserve pour imprévus (10 \%) & Public de tous âges ; navigation simple, en peu de clics ; lisibilité sur mobile \\
+		        	\hline
+			Total & 75 000 € \\
+		        	\hline
+	    	\end{tabularx}
+		\caption{Répartition prévisionnelle du budget du projet d'application CESIZen}
+		\label{tab:repartitionprevisionnel}
+	\end{table}
 
 	\subsection{Analyse des contraintes majeures}
 
@@ -214,11 +324,101 @@
 
 	\subsection{Critères et pondération}
 
+	\begin{table}[h]
+		\centering
+	    	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+	    		\hline
+		        	\textbf{Critère} & \textbf{Poids (en \%)} & \textbf{Explications} \\
+		        	\hline
+		        	Sécurité & 35 & CESIZen traite des données de santé : une fuite porterait gravement atteinte aux utilisateurs et ruinerait la confiance dans l'application comme dans le ministère. \\
+		        	\hline
+			Dépendance & 20 & Une fonctionnalité dont d'autres ont besoin doit être réalisée avant elles. \\
+		        	\hline
+		        	Valeur pour l'utilisateur & 15 & Une application sans utilité réelle ne serait pas adoptée. \\
+		        	\hline
+		        	Facilité de réalisation & 15 & Avec un seul développeur, une fonctionnalité rapide à réaliser peut être montrée plus tôt au ministère.  \\
+		        	\hline
+		        	Valeur pour le ministère &15 & L'application doit servir la mission de prévention du commanditaire. \\
+		        	\hline
+	    	\end{tabularx}
+		\caption{Tableau de répartition des critères de priorisation des besoins du projet d'application CESIZen}
+		\label{tab:criteres}
+	\end{table}
+
 	\subsection{Classement de fonctionnalités}
+
+	\begin{table}[h]
+		\centering
+	    	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+	    		\hline
+		        	\textbf{Rang} & \textbf{Fonctionnalité} & \textbf{Sécurité} & \textbf{Utilisateur} & \textbf{Ministère} & \textbf{Dépendance} & \textbf{Facilité} & \textbf{Total sur 3} & \textbf{Priorité} \\
+		        	\hline
+		        	1 & Conformité RGPD & 3 & 2 & 3 & 2 & 1 & 2,30 & Haute \\
+		        	2 & Création d'un compte & 2 & 3 & 1 & 3 & 2 & 2,30 & Haute \\
+		        	3 & Connexion et déconnexion & 3 & 2 & 1 & 2 & 2 & 2,25 & Haute \\
+		        	4 & Ajout et modification d'une entrée du journal & 1 & 3 & 2 & 3 & 1 & 2,05 & Haute \\
+		        	5 & Chiffrement des données & 3 & 1 & 2 & 2 & 2 & 2,00 & Haute \\
+		        	6 & Affichage du journal de bord & 1 & 3 & 3 & 2 & 2 & 1,95 & Haute \\
+		        	7 & Réinitialisation du mot de passe & 2 & 3 & 1 & 0 & 2 & 1,70 & Moyenne \\
+		        	8 & Gestion des comptes par l'administrateur & 2 & 1 & 2 & 1 & 2 & 1,60 & Moyenne \\
+		        	9 & Affichage des menus et des pages & 0 & 2 & 3 & 1 & 3 & 1,35 & Moyenne \\
+		        	10 & Suppression d'une entrée du journal & 1 & 2 & 1 & 0 & 3 & 1,30 & Moyenne \\
+		        	11 & Rapport d'émotions par période & 1 & 3 & 2 & 0 & 1 & 1,30 & Moyenne \\
+		        	12 & Désactivation ou suppression d'un compte & 2 & 0 & 1 & 0 & 3 & 1,25 & Basse \\
+		        	13 & Modification des menus et des pages & 1 & 1 & 3 & 1 & 1 & 1,20 & Basse \\
+		        	14 & Gestion de son compte & 1 & 2 & 1 & 0 & 2 & 1,15 & Basse \\
+		        	15 & Configuration de la liste des émotions & 0 & 1 & 1 & 0 & 2 & 0,60 & Basse \\
+		        	\hline
+	    	\end{tabularx}
+		\caption{Tableau de répartition des critères de priorisation des besoins du projet d'application CESIZen}
+		\label{tab:fonctionnalites}
+	\end{table}
 
 	\subsection{Fonctionnalités hors périmètre}
 
+	\begin{table}[h]
+		\centering
+	    	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}X|}
+	    		\hline
+		        	\textbf{Module} & \textbf{Fonctionnalités non retenues} \\
+		        	\hline
+		        	Diagnostics & Afficher et dérouler le questionnaire de stress ; configurer le questionnaire (événements et points associés) ; configurer la page de résultats \\
+		        	\hline
+		        	Exercices de respiration & Configurer l'exercice de cohérence cardiaque ; lancer l'exercice \\
+		        	\hline
+		        	Activités de détente & Consulter et filtrer le catalogue ; consulter une activité ; marquer une activité comme favorite ; ajouter ou modifier une activité ; désactiver une activité \\
+		        	\hline
+	    	\end{tabularx}
+		\caption{Tableau des fonctionnalités considérer hors périmètre}
+		\label{tab:horsperimetre}
+	\end{table}
+
 	\subsection{Ce que nous retenons}
+
+	\subsection{Notre apport à la demande}
+
+	\begin{table}[h]
+		\centering
+	    	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}X|}
+	    		\hline
+		        	\textbf{Apport} & \textbf{Pourquoi} \\
+		        	\hline
+		        	Mot de passe oublié & La demande ne prévoit la réinitialisation que pour un utilisateur déjà connecté. \\
+		        	\hline
+		        	Suppression de son compte par l'utilisateur & La demande la réserve à l'administrateur, alors que le RGPD donne ce droit à chacun. \\
+		        	\hline
+		        	Téléchargement de ses données & L'utilisateur garde la maîtrise de son journal. \\
+		        	\hline
+		        	Intensité et note libre dans une entrée & Elles aident à comprendre ce qui a déclenché l'émotion, et pas seulement à la nommer. \\
+		        	\hline
+		        	Pages masquées & Un article peut être retiré puis publié à nouveau, sans être perdu. \\
+		        	\hline
+		        	Numéro 3114 en bas du site & Une personne en détresse trouve aussitôt une aide adaptée, que l'application ne remplace pas. \\
+		        	\hline
+	    	\end{tabularx}
+		\caption{Tableau des apports à faire suite à la demande du ministère}
+		\label{tab:apports}
+	\end{table}
 
 	\newpage
 
@@ -226,7 +426,45 @@
 
 	\subsection{Applications existantes}
 
+	\begin{table}[h]
+	\centering
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+		\hline
+		\textbf{Application} & \textbf{Ce qu'elle propose} & \textbf{Ce que nous observons} \\
+		\hline
+		Mon journal mental (Assurance Maladie, anciennement Jardin Mental) & Questionnaire quotidien, émotions, graphiques, ressources, respiration guidée ; gratuite et sans compte. & Service public très complet, relancé en novembre 2026 ; données conservées uniquement sur le téléphone. \\
+		\hline
+		Daylio (éditeur privé) & Humeur saisie en un geste, journal, statistiques, objectifs. & Saisie très rapide ; version gratuite avec publicité, options payantes. \\
+		\hline
+		Moodflow (éditeur privé) & Humeur et émotions, calendrier, habitudes. & Vue annuelle parlante ; analyses approfondies payantes. \\
+		\hline
+	\end{tabularx}
+	\caption{Tableau de comparaison des applications existantes de suivi de l'humeur}
+	\label{tab:applicationsexistantes}
+\end{table}
+
 	\subsection{Technologies}
+
+	\begin{table}[h]
+		\centering
+		\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}X|}
+			\hline
+			\textbf{Besoin} & \textbf{Choix retenu} & \textbf{Alternative étudiée} & \textbf{Raison du choix} \\
+			\hline
+			Application mobile & React Native & Flutter & Un seul projet pour Android et iPhone dans les deux cas, mais Flutter impose un autre langage, Dart. \\
+			\hline
+			Site web & React & Angular & Suite logique du choix de React Native ; 44,7~\% d'utilisateurs parmi les développeurs interrogés par Stack Overflow en 2025, contre 18,2~\% pour Angular. \\
+			\hline
+			Serveur & Node.js & Symfony (PHP) & Même langage que le site et l'application ; 48,7~\% d'utilisateurs, contre 4~\% pour Symfony. \\
+			\hline
+			Framework du serveur & Express & NestJS & Léger et rapide à prendre en main pour un développeur seul ; NestJS impose une structure, mais demande un apprentissage plus long. \\
+			\hline
+			Base de données & PostgreSQL & MongoDB & Données très liées entre elles (utilisateurs, entrées, émotions), donc mieux adaptées à une base relationnelle ; gratuit et open source. \\
+			\hline
+		\end{tabularx}
+		\caption{Tableau des choix techniques retenus et alternatives étudiées}
+		\label{tab:choixtechniques}
+	\end{table}
 
 	\subsection{Sécurité et données de santé}
 
@@ -239,6 +477,97 @@
 	[Schema diagramme de cas d'utilisation representatif d'une utilisation globale de l'application]
 
 	\subsection{Règles de gestion}
+
+	\subsubsection{Module Compte utilisateur}
+
+	\begin{table}[h]
+		\centering
+		\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1cm}|>{\raggedright\arraybackslash}X|}
+			\hline
+			\textbf{N°} & \textbf{Règle} \\
+			\hline
+			C1 & Un compte contient un pseudo et une adresse e-mail unique. Le nom et le prénom ne sont pas demandés, afin de limiter les données collectées. \\
+			\hline
+			C2 & Pour créer un compte, le visiteur certifie avoir au moins 15 ans et accepte explicitement le traitement de ses données. \\
+			\hline
+			C3 & Les mots de passe ne sont jamais enregistrés en clair. Ils contiennent au moins 12 caractères, dont un chiffre et un caractère spécial. Après 10 échecs de connexion, le compte est bloqué temporairement. \\
+			\hline
+			C4 & En cas de mot de passe oublié, un lien à usage unique et à durée limitée est envoyé par e-mail. \\
+			\hline
+			C5 & Un utilisateur peut supprimer son propre compte, après confirmation par son mot de passe. \\
+			\hline
+			C6 & Un compte désactivé ne permet plus de se connecter, mais ses données sont conservées et il peut être réactivé. \\
+			\hline
+			C7 & La suppression d'un compte efface définitivement le compte et son journal d'émotions. \\
+			\hline
+			C8 & Seul un administrateur peut créer un autre administrateur. \\
+			\hline
+			C9 & Un administrateur n'a accès qu'au back-office. \\
+			\hline
+			C10 & Un nouveau compte n'est utilisable qu'après confirmation de l'adresse e-mail, par un lien à usage unique et à durée limitée. \\
+			\hline
+			C11 & Un compte sans connexion pendant deux ans est supprimé, après l'envoi d'un e-mail d'avertissement. \\
+			\hline
+			C12 & Un utilisateur peut télécharger l'ensemble de ses données, journal compris. \\
+			\hline
+		\end{tabularx}
+		\caption{Tableau de règles de gestion des comptes utilisateurs}
+		\label{tab:reglescomptes}
+	\end{table}
+
+	\subsubsection{Module Informations}
+
+	\begin{table}[h]
+		\centering
+		\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1cm}|>{\raggedright\arraybackslash}X|}
+			\hline
+			\textbf{N°} & \textbf{Règle} \\
+			\hline
+			I1 & Les pages publiées sont consultables sans compte. \\
+			\hline
+			I2 & Seul un administrateur peut créer, modifier, masquer ou supprimer une page ou un élément de menu. \\
+			\hline
+			I3 & Une page masquée n'est plus visible du public, mais peut être publiée à nouveau. \\
+			\hline
+			I4 & La suppression d'une page est définitive et demande une confirmation. \\
+			\hline
+			I5 & Le contenu des pages est enregistré en Markdown, un format de texte simple, sans HTML, afin d'empêcher l'insertion de scripts malveillants. \\
+			\hline
+		\end{tabularx}
+		\caption{Tableau de règles de gestion des pages d'information}
+		\label{tab:reglesinformations}
+	\end{table}
+
+	\subsubsection{Module Tracker d'émotions}
+
+	\begin{table}[h]
+		\centering
+		\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1cm}|>{\raggedright\arraybackslash}X|}
+			\hline
+			\textbf{N°} & \textbf{Règle} \\
+			\hline
+			T1 & Le tracker est réservé aux utilisateurs connectés, et chacun n'accède qu'à son propre journal. \\
+			\hline
+			T2 & Les administrateurs n'ont jamais accès aux journaux. Leur contenu est chiffré. \\
+			\hline
+			T3 & Les émotions sont organisées en deux niveaux : chaque nuance est rattachée à une seule émotion de base. \\
+			\hline
+			T4 & Une entrée contient une émotion, une intensité de 1 à 5, une date et une heure. L'utilisateur peut y ajouter une note libre. \\
+			\hline
+			T5 & L'utilisateur peut choisir une émotion de base seule ou préciser une nuance. \\
+			\hline
+			T6 & Le nombre d'entrées par jour n'est pas limité. Une entrée peut concerner un moment passé, jamais futur. \\
+			\hline
+			T7 & Un utilisateur peut modifier ou supprimer ses entrées. La suppression est définitive. \\
+			\hline
+			T8 & Une émotion désactivée par un administrateur n'est plus proposée, mais les anciennes entrées restent intactes. \\
+			\hline
+			T9 & Le rapport compte les entrées par émotion de base sur une semaine, un mois, un trimestre ou une année, avec le détail des nuances. \\
+			\hline
+		\end{tabularx}
+		\caption{Tableau de règles de gestion du tracker d'émotions}
+		\label{tab:reglestracker}
+	\end{table}
 
 	\subsection{Déroulement des actions principales}
 
@@ -263,6 +592,51 @@
 	[Schema Diagramme de classes]
 
 	[Schema architecture MVC]
+
+	\subsection{Protection des données personnelles}
+
+	\begin{table}[h]
+		\centering
+		\small
+		\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.5cm}|}
+			\hline
+			\textbf{Donnée} & \textbf{Pourquoi} & \textbf{Sensibilité} & \textbf{Protection} & \textbf{Conservation} \\
+			\hline
+			Pseudo & Personnaliser l'espace de l'utilisateur & Personnelle & Accès limité à l'utilisateur et aux administrateurs & Durée de vie du compte \\
+			\hline
+			Adresse e-mail & Se connecter, confirmer le compte, réinitialiser le mot de passe & Personnelle & Accès limité à l'utilisateur et aux administrateurs & Durée de vie du compte \\
+			\hline
+			Mot de passe & Se connecter & Confidentielle & Enregistré sous forme hachée, impossible à relire & Durée de vie du compte \\
+			\hline
+			Entrées du journal : émotion, intensité, date, note & Suivre ses émotions dans la durée & Sensible (santé) & Chiffrement, accès réservé à l'utilisateur & Jusqu'à la suppression de l'entrée ou du compte \\
+			\hline
+			Date du consentement et dernière connexion & Prouver l'accord, repérer les comptes inactifs & Personnelle & Accès limité & Durée de vie du compte (supprimé après deux ans d'inactivité) \\
+			\hline
+		\end{tabularx}
+		\caption{Tableau des données collectées, protection et durée de conservation}
+		\label{tab:donneescollectees}
+	\end{table}
+
+	\begin{table}[h]
+		\centering
+		\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.5cm}|>{\raggedright\arraybackslash}X|}
+			\hline
+			\textbf{Droit} & \textbf{Mise en œuvre dans CESIZen} \\
+			\hline
+			Être informé & Page de confidentialité rédigée en termes simples, présentée avant l'inscription \\
+			\hline
+			Donner et retirer son accord & Accord explicite à l'inscription ; retrait possible à tout moment par la suppression du compte \\
+			\hline
+			Accéder à ses données et les récupérer & Bouton « Télécharger mes données » \\
+			\hline
+			Corriger ses données & Modification du compte et des entrées du journal \\
+			\hline
+			Effacer ses données & Suppression d'une entrée ou du compte, définitive \\
+			\hline
+		\end{tabularx}
+		\caption{Tableau de mise en œuvre des droits des utilisateurs}
+		\label{tab:droitsrgpd}
+	\end{table}
 
 	\newpage
 \end{document}
